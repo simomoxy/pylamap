@@ -1,0 +1,14 @@
+# benchmark — dependencies are declared in ../pyproject.toml.
+# Install the package (with the Numba reference backend, which the R/Numba
+# equivalence benchmarks require) from the repository root:
+#
+#   pip install -e '.[test,numba]'
+#
+# For GPU runs, swap the JAX wheel:  pip install -e '.[test,numba,cuda]'
+#
+# This file exists only for the extra packages the benchmark scripts import
+# but the library itself does not depend on.
+-e ..[test,paper]
+
+# Additional benchmark dependencies
+scipy>=1.10     # gaussian_filter (mock data), pearsonr/spearmanr (correctness stats)

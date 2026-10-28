@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pylamap"
+dynamic = ["version"]
+description = "LAMAP, the Locally-Adaptive Model of Archaeological Potential, with JAX (CPU/GPU) and Numba backends"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Simon Jaxy", email = "simon.jaxy@vub.be" },
+    { name = "Christoforos Trakas" },
+    { name = "Christopher Carleton" },
+    { name = "Ralf Vandam" },
+    { name = "Pieter Libin" },
+]
+maintainers = [
+    { name = "Simon Jaxy", email = "simon.jaxy@vub.be" },
+]
+keywords = ["archaeology", "archaeological predictive modelling", "lamap", "presence-only", "jax", "geospatial"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "numpy>=1.24",
+    "jax>=0.4.30",
+    "pandas>=1.5",
+    "rasterio>=1.3",
+    "scikit-learn>=1.1",
+    "scikit-image>=0.20",
+    "psutil>=5.9",
+    "openpyxl>=3.1",   # Excel (.xlsx) site sources
+]
+
+[project.optional-dependencies]
+numba  = ["numba>=0.57"]           # reference backend (equivalence testing)
+cuda   = ["jax[cuda12]>=0.4.30"]   # NVIDIA GPU
+metal  = ["jax-metal"]             # Apple Silicon
+vector = ["geopandas>=0.14"]       # shapefile/GeoJSON/GeoPackage site sources
+# Deliberately excludes numba, so `.[test]` exercises the default JAX-only
+# install. Use `.[test,numba]` to additionally run the reference-backend and
+# equivalence tests.
+test  = ["pytest>=7", "scipy>=1.10"]
+# The notebooks and the scripts that reproduce the paper (benchmark/scripts).
+paper = ["pylamap[numba]", "scipy>=1.10", "matplotlib>=3.7", "elapid>=1.0.4",
+         "jupyterlab", "jupytext>=1.16", "nbconvert>=7", "ipykernel"]
+
+[project.scripts]
+pylamap = "pylamap.run_parlamap:main"
+
+[project.urls]
+Homepage = "https://github.com/simomoxy/pylamap"
+Documentation = "https://github.com/simomoxy/pylamap#readme"
+Changelog = "https://github.com/simomoxy/pylamap/blob/main/CHANGELOG.md"
+Issues = "https://github.com/simomoxy/pylamap/issues"
+
+[tool.hatch.version]
+path = "src/pylamap/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pylamap"]
+
+# Leading "/" root-anchors each pattern to the project root. Without it,
+# "README.md" also matches benchmark/README.md, which pulled a stray
+# unrelated file into the sdist and left out the scripts it documents.
+[tool.hatch.build.targets.sdist]
+include = ["/src/pylamap", "/tests", "/examples", "/README.md", "/LICENSE", "/CHANGELOG.md", "/CITATION.cff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

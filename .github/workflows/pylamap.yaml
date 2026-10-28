@@ -1,0 +1,77 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: py${{ matrix.python-version }} / ${{ matrix.install }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.12', '3.13']
+        # Both supported install shapes must pass. Testing only the full
+        # install would leave the *default* one unverified.
+        install: [jax-only, full]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install (JAX only — the default install)
+        if: matrix.install == 'jax-only'
+        run: pip install -e '.[test]'
+
+      - name: Install (JAX + Numba reference backend)
+        if: matrix.install == 'full'
+        run: pip install -e '.[test,numba]'
+
+      - name: Assert Numba absent
+        if: matrix.install == 'jax-only'
+        run: |
+          python - <<'PY'
+          import importlib.util
+          assert importlib.util.find_spec("numba") is None, \
+              "numba leaked into the JAX-only install — the [test] extra must not require it"
+          print("ok: numba is absent")
+          PY
+
+      - name: Assert importing pylamap does not load Numba
+        run: |
+          python - <<'PY'
+          import sys
+          import pylamap
+          assert "numba" not in sys.modules, \
+              "importing pylamap pulled in numba; the lazy PEP 562 backend guard regressed"
+          print(f"ok: pylamap {pylamap.__version__} imported without numba")
+          PY
+
+      - name: Console script runs
+        run: pylamap --help > /dev/null
+
+      - name: Tests
+        run: pytest -v
+
+  build:
+    name: build + metadata check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pylamap-dist
+          path: dist/*

@@ -1,0 +1,41 @@
+name: release
+
+# On a version tag, build the sdist and wheel and publish them to PyPI by trusted publishing
+# (no token: the PyPI project trusts this repository, this workflow and the `pypi` environment).
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - name: Tag matches the package version
+        run: |
+          version=$(python -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('src/pylamap/__init__.py').read())[1])")
+          test "v$version" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != v$version"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pylamap-dist
+          path: dist/*
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pylamap-dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

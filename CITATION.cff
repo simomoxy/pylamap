@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+message: "If you use pyLAMAP, please cite it as below."
+type: software
+title: "pyLAMAP: the Locally-Adaptive Model of Archaeological Potential"
+abstract: >-
+  pyLAMAP reimplements LAMAP, the presence-only Locally-Adaptive Model of Archaeological
+  Potential, in Python with a JAX backend (CPU and GPU) and a Numba reference backend. Both
+  reproduce the R implementation's surfaces.
+authors:
+  - family-names: Jaxy
+    given-names: Simon
+    orcid: "https://orcid.org/0000-0002-7076-4108"
+    affiliation: "AI Lab, Department of Computer Science, Vrije Universiteit Brussel"
+    email: simon.jaxy@vub.be
+  - family-names: Trakas
+    given-names: Christoforos
+    affiliation: "AI Lab, Department of Computer Science, Vrije Universiteit Brussel"
+  - family-names: Carleton
+    given-names: Christopher
+    affiliation: "Max Planck Institute of Geoanthropology"
+  - family-names: Vandam
+    given-names: Ralf
+    affiliation: "AMGC (Archaeology, Environmental Changes & Geo-Chemistry), Vrije Universiteit Brussel"
+  - family-names: Libin
+    given-names: Pieter
+    affiliation: "AI Lab, Department of Computer Science, Vrije Universiteit Brussel"
+version: 1.0.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/simomoxy/pylamap"
+keywords:
+  - archaeological predictive modelling
+  - LAMAP
+  - presence-only
+  - JAX
+  - GPU
+  - spatial cross-validation
+references:
+  - type: article
+    title: "A locally-adaptive model of archaeological potential (LAMAP)"
+    authors:
+      - family-names: Carleton
+        given-names: W. Chris
+      - family-names: Conolly
+        given-names: James
+      - family-names: Ianonne
+        given-names: Gyles
+    journal: "Journal of Archaeological Science"
+    volume: 39
+    issue: 11
+    start: 3371
+    end: 3385
+    year: 2012
+    doi: 10.1016/j.jas.2012.05.022
+  - type: article
+    title: "A comprehensive test of the Locally-Adaptive Model of Archaeological Potential (LAMAP)"
+    authors:
+      - family-names: Carleton
+        given-names: W. Christopher
+      - family-names: Cheong
+        given-names: Kong F.
+      - family-names: Savage
+        given-names: Dan
+      - family-names: Barry
+        given-names: Jack
+      - family-names: Conolly
+        given-names: James
+      - family-names: Iannone
+        given-names: Gyles
+    journal: "Journal of Archaeological Science: Reports"
+    volume: 11
+    start: 59
+    end: 68
+    year: 2017
+    doi: 10.1016/j.jasrep.2016.11.027

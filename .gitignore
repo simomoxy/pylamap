@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+
+# Data and outputs: built locally (README, Data) or downloaded from Zenodo
+data/
+results/
+notebooks/pylamap.yaml
+
+# Frozen results: download the Zenodo deposit into this folder. Its README and manifest are tracked.
+PATTERNS/frozen_results/*
+!PATTERNS/frozen_results/README.md
+!PATTERNS/frozen_results/MANIFEST.sha256

@@ -1,0 +1,22 @@
+# Environment for building the paper's Cyprus inputs (benchmark/scripts/build_cyprus_inputs.py).
+# richdem and the GDAL command line tools come from conda-forge, so this is a conda environment.
+# The versions are those the end-to-end rebuild was verified with. pyLAMAP itself is not
+# installed here: the build reads it from src/.
+#
+#     conda env create -f benchmark/environment-data.yml
+#     conda activate pylamap-data
+name: pylamap-data
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=2.4.2
+  - scipy=1.17.0
+  - pandas=3.0.0
+  - scikit-learn=1.8.0
+  - scikit-image=0.26.0
+  - rasterio=1.4.4
+  - libgdal-core=3.12.1
+  - pyproj=3.7.2
+  - richdem=2.3.0
+  - setuptools=80.10.2   # richdem imports pkg_resources, removed in setuptools 81
